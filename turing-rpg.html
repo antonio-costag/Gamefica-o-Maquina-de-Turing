@@ -143,6 +143,12 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 .nossa #vida{border:3px solid transparent;border-radius:0;border-image:var(--vida) 9 fill / 27px;box-shadow:none;filter:drop-shadow(4px 4px 0 #111)}
 #barra{border:3px solid transparent;border-radius:0;background:none;border-image:var(--barra) 2 fill / 6px}
 #coracao svg{display:block;width:1em;height:auto;fill:#d9213d}
+
+/* ===== INIMIGO FLUTUANDO (ajuste a altura no translateY e o ritmo nos 2s) ===== */
+.flutuando #img-inimigo{animation:flutuar 2s ease-in-out infinite}
+.flutuando #sombra-inimigo{animation:sombra-flutuar 2s ease-in-out infinite}
+@keyframes flutuar{50%{transform:translateY(-12px)}}
+@keyframes sombra-flutuar{50%{transform:scale(.72)}}
 </style>
 </head>
 <body>
@@ -220,7 +226,9 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 <!-- Sprite do nosso personagem, embutido no arquivo -->
 <script>const SPRITE_JOGADOR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAA4tJREFUeJzt3cFN40AYBWBY7YUeqIA9UgHHTT2UQT10wXFTAT1wZA8reQcUJ7afk5lxvu8UkHCM8vS/eGI7NzcAAAAAAAAAADTktvYOXKnP4G+bes1+1N4B+iZARJoahxt0sKoeHh4Wb3C/35c/Vn/9TCAiAkSk+gjciNWraooW6swEIiJARFTYckNtnbuqpqhVZyYQEQEiIkBEBIiIABH5WXsHOtPUkVcLTCAiAkREhXXMZ2F0T4CICBARASIiQEQEiIgAEREgIhYSO9PC4mHJBCIiQEQEiIgAEREgItXfxXesytmJE4/CptzAapXX3gQiIkBELCR2YG5tvb6+ntzmbrcra25xnZlARASIiApbbhj7+/3+YH08Pz/P2uDLy8vweLfbHXyu1phARASISLOjsTMnj4B+Pz3N2uDt3d2XH9fen7Uq0gQiIkBEVNhyQ018fnwMv/z1+LjKxv+8vQ2Pv9VZ6eSiYrlvX/4wq8iBCUREgIiosHkudgrH+/v7wd/f398Pj799RjYY27cjtajCqEOAiKiw/06exTeltsZqZa65FVk+74L9VGHUIUBErv10jtWPqs5dPbW2OcYEIiJARK7lKKzKV1LWMmWB0VEYTRAgIluusKv9YpSJi5kubaY+ASJyiYXEi90pYkvK0znKUzhaYwIRESAia1bYwapacKeI0uLroa7tyKt0jgXDMSYQEQEisqTCFldVqbzU98i1S1OO4AbXXFu1mEBEBIjI1Hfls+6/N0VZYWtdDsxx5zgiM4GICBCRqUdhw7g7sug3y9iRF30xgYgIEJElC4mrvHsvFwlbWwC85HVVc7W2byYQEQEiUvPS5oN3eq81lte6q8a1MYGICBCRVu7OcbDOSue4cwU5E4iIABFppcJKBxcq51ZbUlUtLND1wgQiIkBEWqywMbOqba6t1pbrwmiaABHpqcLGlGN5k9eRtXYKR8kEIiJARLZQYat8SQrLmEBEBIhIrxVW/QxG/jGBiAgQkV4r7Kq0XNMmEBEBIqLCGtLyZ15jTCAiAkSkpwqzeDjRuc9CLJlARASISE8Vtnlzq/nItW8X+/41E4iIABFRYQ3p8c4hJhARASLSeoV1sXjYY/WsxQQiIkBEWq+w1bVWN1OqubV9LplARASIyMU+M1nBKjeSmvg/L36ucx8ttvD5V8kEIiJARHqqsHPrYtGydMkzD8eYQEQEiMhf+WzPbY+mPc0AAAAASUVORK5CYII=";
 const SPRITE_JOGADOR_ACERTO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAABApJREFUeJzt3TFy4jAUxnHY2YbGW6bhBGyZE6TcnICDcAzOw5a5hU/gJuXSpMw2Gc2DsYLtT7Kf5P+vIoQQbN58DwkhNhsAAAAAAAAAAAAAAAA4sl36ARTgU/jb6s/vj6UfAMpGAUFSfcSO0NuqDofD5Dts29b+WOW5JoEgoYAgqTJWH0jeqoaotZ2RQJBQQJBUE6UPhLaVu1UNUVM7I4EgoYAgoYAgoYAgoYAg+bn0A8jI1cirViQQJBQQJDW3MFdqmjy0SCBIKCBIKCBIKCBIKCBIKCBIKCBIKCBImEjMqNbJQ4sEgoQCgoQCgoQCgoQCgqTKkUGPRVYnMgoDHqCAIGEiMbE1tC2LBIKEAoKk+ojtEUZkl8slXHk6nUbdyfl8DpdfX1/tr1Z1TkkgSCggSFYVt196W5j15+Vl1B1ud7ubHyc/sgKRQJBQQJCsZSIxtK3Pj49w5e/n594bjxuP3d7ndrez2whX385IIEgoIEhqjtjQSpqmCVfu9/us/7TrunD5er3aX1V5rkkgSCggSEqK1VFfPRlbeWhbTIxtc0NuH/tb626ZxxBFPDckECQUECQeY3KR7/Py5puW5+o5I4EgoYAg8RKH7Co/kLdF+yQQJBQQJEtGoNu2ZScPc793pvDQzkggSCggSOZekei2bZXInsO2bRdZCUkCQUIBQTJHC6NtzWCpdkYCQUIBQZKrhdG2BrKTganO1ZztjASChAKCJGWkJW9bOeLdm9jKwxzHm+O9MxIIEgoIkrXszlGcUto3CQQJBQSJ+ko868grJnek516ROOFjzkGqY7/bRWRyHZBAkFBAkLgYhY2N9FJGKCLbVsJLBW/HTgJBQgFBorawELN22UDCaO2N8RINbNOx0ZDb80ACQUIBQZJrwfXkdjZwyUHWTahSTSQm3BcxycuDVJOHFgkECQUESa6JxMmjMw8f151Z73E1TROOXWmjOdqWRQJBQgFBMsd7YZPb2cDv4XI1sTZB7+NPOPrjo83wiwKCxMUeiTdXmrZl/X17C5ePx2PvbVKtHsyxIjE2qWi/OTr2bdGxr+b0sJs9CQQJBQSJi8k5O2n27/09XG/bVoxtZ6W0MNu2Ymw7+/X01HubHBODY5FAkFBAkLhYVG+j2E4YxqI+NgpLZand6WPH5aFVxZBAkFBAkLiNxs3d6GyIVO8fzbC5U4zr56MPCQQJBQSJi1FYTGz0kWq13pzuVlraXxXXtiwSCBIKCBLXLaxWtp11XRfasecJwxgSCBIKCBIKCBIKCBIKCJJiRmElTh6uAQkECQUESTEtLIfYEgtlJ3nLwza8uZFAkFBAkBT33suX0nfksEp9DjYbEggqCgiSouPzgaxtThlhtW1bzXkngSChgCD5D/XGEgWFuebkAAAAAElFTkSuQmCC";
-const SPRITE_JOGADOR_ERRO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAA55JREFUeJzt3c1x21YUBWAnkzUqUAUqhRWwKBWiCpSlK/AyrIAbL60GnEU8nDcMYBE8BHCf8H0rjn4oSHPnHOE9EPzyBQAAAAAAAACAQv7Y+gAe4OcNX/MZfs+S/tz6AOibASJSPdo/rKfn5+cPn+R0Ok19qvrvX54EImKAiFSM8Ett3VJPiatqq/i3KE8CETFARKrE9mq1NUWd3UcCETFARP7a8GdvXlvkJBARA0Rk1QobhuFSW09PT2v+aBYigYgYICJrVFjZ2np5ebk8PhwOmx5LryQQEQNEZMuFxFLe3t4ujw+HQ3slpH2x35BARAwQkTXiefM9r/Zsa66rszN1dkUCETFARD7VWVhSVdxHAhExQES6rzC1tS0JRMQAEVmjwi6Lb6fTafNFRR5LAhExQES23NsZvXnUo6rN/tc6JBARA0Rky4XE0WqYOlM7n8+jT/KoC/XV1n0kEBEDRKRiVF8qbBiG0S/48f37rCf8++vX0Y+rrZwEImKAiFSP7dE6u+XM659v30Y/rs4eSwIRMUBEqkf1Qy7/aBchb6k/b85yOwlExAAR6SaS2/sr3mKJm1m5m/3/SSAiBohITzG86BWMc6mz/0ggIgaISE/RW/Y1ZXuuMwlExAAR6Sluy1ZYq913e39/7+nvexcJRMQAEal+g6kuamvPJBARA0SkeoV1p72M5Hw+Xyr4s56RSSAiBojIrits7sX2c+2hziQQEQNEZNcV1lJn95FARAwQkYrxudr+19R9F1tL1NnUMfRYZxKIiAEiUjEyN7mEQ53dRwIRMUBEqsTkh3enX7M+5lri2KaOp1q1SSAiBoiIvbBfrvaqZn3vEm8EM/W91fbRJBARA0REhY1I6qy1dLW1ddZas9okEBEDRKTEuzZP7XmtuZB4i6TO5pr6fW95N+rj8Xh5vHSdSSAiBohI6Qrr0dyam6qY9s78r6+vdx/P0nUmgYgYICIWEh/sN3tYs56nrZvj8fiQOluCBCJigIg4C9tAcvH83PdNs5BIaQaISLkKq7b/tbQeXwvWkkBEDBARC4kb6/3GUxKIiAEiUq7C9nDm9ZlIICIGiEiV//R3uy82pZcFRglExAARKXcWNmVve2S9kEBEDBCRiv/dd/eS5yU4C2MXDBCRstH4y+gF5EtfwbjmXTimVK6tlgQiYoCIdBGTI2a9NmoYhuWO5MoSNVq5ziQQEQNEpGw0LmXuS4NbWy1aVq4zCUTEABH5F7phG75evS+DAAAAAElFTkSuQmCC";</script>
+const SPRITE_JOGADOR_ERRO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAA55JREFUeJzt3c1x21YUBWAnkzUqUAUqhRWwKBWiCpSlK/AyrIAbL60GnEU8nDcMYBE8BHCf8H0rjn4oSHPnHOE9EPzyBQAAAAAAAACAQv7Y+gAe4OcNX/MZfs+S/tz6AOibASJSPdo/rKfn5+cPn+R0Ok19qvrvX54EImKAiFSM8Ett3VJPiatqq/i3KE8CETFARKrE9mq1NUWd3UcCETFARP7a8GdvXlvkJBARA0Rk1QobhuFSW09PT2v+aBYigYgYICJrVFjZ2np5ebk8PhwOmx5LryQQEQNEZMuFxFLe3t4ujw+HQ3slpH2x35BARAwQkTXiefM9r/Zsa66rszN1dkUCETFARD7VWVhSVdxHAhExQES6rzC1tS0JRMQAEVmjwi6Lb6fTafNFRR5LAhExQES23NsZvXnUo6rN/tc6JBARA0Rky4XE0WqYOlM7n8+jT/KoC/XV1n0kEBEDRKRiVF8qbBiG0S/48f37rCf8++vX0Y+rrZwEImKAiFSP7dE6u+XM659v30Y/rs4eSwIRMUBEqkf1Qy7/aBchb6k/b85yOwlExAAR6SaS2/sr3mKJm1m5m/3/SSAiBohITzG86BWMc6mz/0ggIgaISE/RW/Y1ZXuuMwlExAAR6Sluy1ZYq913e39/7+nvexcJRMQAEal+g6kuamvPJBARA0SkeoV1p72M5Hw+Xyr4s56RSSAiBojIrits7sX2c+2hziQQEQNEZNcV1lJn95FARAwQkYrxudr+19R9F1tL1NnUMfRYZxKIiAEiUjEyN7mEQ53dRwIRMUBEqsTkh3enX7M+5lri2KaOp1q1SSAiBoiIvbBfrvaqZn3vEm8EM/W91fbRJBARA0REhY1I6qy1dLW1ddZas9okEBEDRKTEuzZP7XmtuZB4i6TO5pr6fW95N+rj8Xh5vHSdSSAiBohI6Qrr0dyam6qY9s78r6+vdx/P0nUmgYgYICIWEh/sN3tYs56nrZvj8fiQOluCBCJigIg4C9tAcvH83PdNs5BIaQaISLkKq7b/tbQeXwvWkkBEDBARC4kb6/3GUxKIiAEiUq7C9nDm9ZlIICIGiEiV//R3uy82pZcFRglExAARKXcWNmVve2S9kEBEDBCRiv/dd/eS5yU4C2MXDBCRstH4y+gF5EtfwbjmXTimVK6tlgQiYoCIdBGTI2a9NmoYhuWO5MoSNVq5ziQQEQNEpGw0LmXuS4NbWy1aVq4zCUTEABH5F7phG75evS+DAAAAAElFTkSuQmCC";
+const SPRITE_INIMIGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAABBpJREFUeJzt3c1t20AQhmElSDU+BK5DNRiuQofABRg5qArDNagOIwe1k1wMehBzzFl9u9y/9zkJgkQQ9GA+D7kiDwcAAAAAAAAAAAAAAAAAAADVt9o70JC/iZ/n2B0Oh++1dwB9o4AgoQ1/WCLscrlsfvh4PEa2OfzxpQNBQgFBMnyLTbBE2O/n5+XNn/f3N28wGHNWd38POhAkFBAk3bXMzFZjK5USc1aPkx0dCBIKCJIftXegdS+vr5ufeQxsJxJzwROY3jW7KtFGB4KEAoKkqf/oK9icwiIR5nl8eLj5u6mTXa0Jjg4ECQUECRH2zkaYElupUmMuY7Rl+dvTgSChgCCZMcKKTl4lpMbcr6en5bU9OflfnBFhqI8CgoRrYe/sdHN2Jp3T6bTjHn3wItWLtsg1tVzoQJBQQJDMMoVtTl65VhXWijnrfD6vvs8UhuZQQJBMF2F3d3fLm16rj8SQ913PntFm961EbFl0IEgoIEimjjBPJJ68SEqNtsg2I/acvCw6ECQUECQjR1j22IooEW2p2y8dWxYdCBIKCJIpIsxbMF86ViKUffjz9ra8ttfyiDB0gwKCZLQViZvLNkqc6ItcU0u97uZ93outWuhAkFBAkIwQYUkPSYlEQInlHKnb8fbBW0i/5+Rl0YEgoYAg6fVE4uqDUSLR40WA8nNmZQpL5W2TCEOXKCBIeprCbo4tK/IzYSXOSiyeLxGFudCBIKGAIGl9CssSW7btp37XizYl8kos2mcKQ5coIEhanMKSYisST8pk5MVWC2rFlkUHgoQCgqSVKSzLtBWhTGTW9XpdXkduF+zFn7ekJLLshAhD9yggSGpGWJZpK/X9iNTv2jizSjwJuoXYsuhAkFBAkOzdAnebtkrzYs6LMysSbUQYpkABQbJHC7w5tnKd9CsxqaVKjbZad9tIRQeChAKCpFQ7XI0tK1dklI6hEtfOPN6xIsIwLAoIkmoRZrUwkeVil23Ypyd7IseHCMOwKCBImogwT8vR9sWdMTalHhMiDMOigCBpOsIsLyZSH6RS4lqYcpIwggjDsCggSLqJME9kAorEnMebtuzSC++EYaH4JsIwDgoIku4jzBOJNu85YpGpyjNDbFl0IEgoIEiqLarfU2qceVNV6cmrl9iy6ECQUECQNPHT5lpSl2F4Zpu8LDoQJBQQJE3cYMrqJdpmji2LDgQJBQRJiy2zqWizEUNsfUYHgoQCgqTFh62stvTj8djUSchUI8WWRQeChAKCpMUI8yxt38aZ1Vq0jRpbFh0IEgoIkp4izGp2Upshtiw6ECQUECS9RpinyqQ2W2xZdCBIKCBIRoswa3NSs0a6b+Ge6ECQUECQTNt6V6yehPxigT3Hjg4EFQUECW143eqkxvH6jA4ECQUEAABm9A8Gd6LNpmC5gQAAAABJRU5ErkJggg==";
+const SPRITE_INIMIGO_DERROTADO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAABS1JREFUeJzt3cFt21oQhWElSDVaBKmDNRipwgtDBQRZuIogNagOIwu1k+yYgcARZ3Tm8l6J/7fycyiJ5hvMwZCX1OEAAAAAANjOp947MJC/ye05dofD4XPvHcBjo4AgoQ3/N0fY+Xxe3Xiapsh7Pv3xpQNBQgFB8qX3Dozoz8fH/PPXb98WtymMuYdGB4KEAoJk7xE2T14/f/xY3MDGmceLuT2gA0FCAUGy9whb9ev379Vtvtd93MNdj6MDQUIBQUKEFYjEXETk5KQ1TVMk8prGHB0IEgoIEiJsQVUkZUWuwVnB63FezJVEGx0IEgoIkj1G2Or1rxFErsFZ2WUnVRMcHQgSCgiS7tdSOliMsMjU8/r6eveHXi6X1WN9PB5XY+X7y0vqc7NLTW6solzcfzoQJBQQJHuJsNXJq2pVoRdzVREWkY25t9Np/tlObVdxRoShHgUEye4i7Hg8zr98f39f3DgybXmv9UzTlDrWVXFmedHmxTcRhuYoIEj2eC1s5kVVJJ6U1/biLVN5FyZQOhAkFBAkzxxhi5OXJxs9ygQ3ssjkZdGBIKGAIHnmCJvZE2h2EqmamCKxZU8MRq6LKZNgRNXfTgeChAKC5NkibHXZhtK6sycP7fZ2m6pnJ1bFXHbysuhAkFBAkPSMMLtcYbNlJZHbh1ss57DO5/P8t3vLPOzv7QSnnPDM3msWQQeChAKCZOsIW/xCk6qpxF7z8pYu2JOKtqVnn8jhTVgt2PfPToLZJ35k0YEgoYAg2WL6WYwt5f6piOyidO96WYQSMR5vOrMTnOV9rv27bIQpJw8tOhAkFBAkrSIsFVueq+tHQ0VbVeR5shHmCV6PI8LQBwUESWWEpWIrMrlEbDm1ebcGt4gwe0wif6ONtshJTiIMQ6CAIFHbf8m0FRGJvKo4s7xou1wu88/e6kdvarO861PeNSxvOvP2kwjD0CggSJqcSPRW0HnTQeT3ES0izHN1n9fiNsqT8JWHPnnHvyq2LDoQJBQQJEM8I7HqeYBbRpgViTMrEm1KhFlXC/hTr42gA0FCAUEyRIR5vOs7g0RV6snz2WhrsXqwBToQJBQQJEO1w9F5kWrdEa+L1xMtIgxPiwKCpNui+l6TlCJywrPFjQAjowNBQgFB0m1RfdaWkReZthSPGN8eOhAkFBAk3RbVj3ZfmJWdtkZeOdkaHQgSCgiSe1rp6rWbqsmlV0y0/sbkt9OJCAMOFBBUTSLM2nIiq7oOFbmvLbgP9p+eJrYsOhAkFBAkzSPM0zraslOYEls39sH+5937c2NBfvdYpANBQgFB0i3CLO/LVuyXp3haTF4R3rRl7+16O53sS+5ebO+JHP/WkyAdCBIKCJIhIswT+R4xG3PKPVmWjSH7nMPI7ck3RPatJLYsIgxDo4AgGTrCPIVteTUybkxVqW2UCFOOMxGGoVFAkDRZVL+l7MnDyPdtVX2L9NU3U6cirNFJWiIMY6GAIGl+a3MLLWIr+LmRz/Jem3okr2LLlZB0IEgoIEi+FL7X3CqnaWpxQqxLbF29p92fxd/30msBPx0IEgoIksoIsxZbaDbaep18a+HqS0+6L4avQgeChAKCpFWEebxoK3nPFtPfyEa4dZoOBAkFBMnWEdba6vQ3yCrKqvfpPs3RgSChgCDp3gI7KJnUItfClLhp/W3LVehAkFBAkAzVDjvLXqdb3KbRPWvD/n+iA0FCAUEybGscyOJJyBsnBnd1TOlAkFBAkOyq3RbwFurv9jjSgSChgAAAAAAAeBj/AJWzPupV8eB4AAAAAElFTkSuQmCC";</script>
 
 <script>
 // =====================================================
@@ -228,8 +236,6 @@ const SPRITE_JOGADOR_ERRO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAA
 // Exemplo:  normal: "jogador.png",
 // (deixe as imagens na mesma pasta deste HTML)
 // =====================================================
-const quadrado = cor => "data:image/svg+xml," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="${cor}"/></svg>`);
 
 const sombraPadrao = "data:image/svg+xml," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36"><ellipse cx="80" cy="18" rx="80" ry="18" fill="#e4e4e4"/></svg>`);
@@ -247,9 +253,8 @@ const IMAGENS = {
     vermelha: SPRITE_JOGADOR_ERRO    // errou o golpe / perdeu
   },
   inimigo: {
-    normal:   quadrado("black"),
-    vermelha: quadrado("#d9213d"),   // levou dano / foi derrotado
-    azul:     quadrado("#1f5fe0")    // venceu a partida
+    normal:   SPRITE_INIMIGO,
+    derrotado: SPRITE_INIMIGO_DERROTADO   // aparece só quando ele morre
   }
 };
 const DURACAO_REACAO = 600;   // milissegundos que a imagem de reação fica na tela
@@ -271,10 +276,24 @@ $("#img-logo").src = IMAGENS.logo;
 $("#sombra-inimigo").src = IMAGENS.sombraInimigo;
 const voltas = {};   // temporizadores que devolvem a imagem normal
 
+// liga ou desliga a flutuação do inimigo (e da sombra, juntos)
+function flutuar(ligado){
+  $("#img-inimigo").parentElement.classList.toggle("flutuando", ligado);
+}
+// depois de balançar com o dano, o inimigo volta a flutuar se ainda estiver vivo
+$("#img-inimigo").addEventListener("animationend", e => {
+  if (e.animationName !== "tremer") return;
+  e.target.classList.remove("tremer");
+  flutuar(e.target.getAttribute("src") === IMAGENS.inimigo.normal);
+});
+
 // duracao em ms; sem duracao, a imagem fica até a próxima partida
 function trocarImagem(quem, qual, duracao){
   clearTimeout(voltas[quem]);
   $("#img-" + quem).src = IMAGENS[quem][qual];
+  if (quem === "inimigo") {
+    flutuar(qual === "normal" && !$("#img-inimigo").classList.contains("tremer"));
+  }
   if (duracao) voltas[quem] = setTimeout(() => trocarImagem(quem, "normal"), duracao);
 }
 
@@ -330,7 +349,7 @@ function pausar(){
 function encerrar(venceu){
   fim = true; clearInterval(relogio); relogio = null;
   trocarImagem("jogador", venceu ? "azul" : "vermelha");
-  trocarImagem("inimigo", venceu ? "vermelha" : "azul");
+  trocarImagem("inimigo", venceu ? "derrotado" : "normal");
   const msg = venceu
     ? `Vitória! A cadeia ${CADEIA} virou ${fita.filter(s => s !== "□").join("")}.`
     : "GAME OVER: sua vida acabou.";
@@ -403,7 +422,7 @@ function jogar(n){
   fita[pos] = r.escreve; estado = r.novo; pos++;   // D = direita
   $("#vida").classList.remove("dano");
   trocarImagem("jogador", "azul", DURACAO_REACAO);
-  trocarImagem("inimigo", "vermelha", DURACAO_REACAO);
+  flutuar(false);   // para de flutuar enquanto balança
   tremer($("#img-inimigo"), "tremer");
   desenhar();
   if (estado === "aceita") encerrar(true);
