@@ -149,6 +149,18 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 .flutuando #sombra-inimigo{animation:sombra-flutuar 2s ease-in-out infinite}
 @keyframes flutuar{50%{transform:translateY(-12px)}}
 @keyframes sombra-flutuar{50%{transform:scale(.72)}}
+
+/* ===== JANELA DE EXPLICAÇÃO ===== */
+#explicacao{position:fixed;inset:0;z-index:20;display:flex;padding:16px;overflow:auto;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+#explicacao[hidden]{display:none}
+#janela{margin:auto;width:100%;max-width:440px;padding:20px 22px 14px;text-align:left;outline:0;border:3px solid transparent;border-image:var(--caixa) 5 fill / 15px;filter:drop-shadow(6px 6px 0 #111)}
+#janela h2{font:400 28px var(--fonte);color:#d9213d;text-align:center;margin:0 0 12px}
+#texto-erro{font:16px/1.45 system-ui,sans-serif}
+#texto-erro p{margin:8px 0}
+#texto-erro .formula{font:19px ui-serif,Georgia,serif;text-align:center}
+#erro-custo{color:#d9213d;font-weight:700}
+#voltar-dica{margin:14px 0 0;text-align:right;font:13px system-ui,sans-serif;color:#666}
+.pausado #arena *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -222,6 +234,21 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
   </div>
 </section>
 </main>
+
+<!-- ===== JANELA DE EXPLICAÇÃO (aparece quando o jogador erra) ===== -->
+<div id="explicacao" hidden>
+  <div id="janela" role="dialog" aria-modal="true" aria-labelledby="titulo-erro" aria-describedby="texto-erro" tabindex="-1">
+    <h2 id="titulo-erro">Passo errado!</h2>
+    <div id="texto-erro">
+      <p>A máquina está no estado <b id="erro-estado"></b> e o cabeçote está lendo <b id="erro-le"></b>.</p>
+      <p>Você escolheu a regra:</p>
+      <p class="formula" id="erro-regra"></p>
+      <p>Ela só pode ser usada no estado <span id="erro-regra-estado"></span>, lendo <span id="erro-regra-le"></span>.</p>
+      <p id="erro-custo"></p>
+    </div>
+    <p id="voltar-dica">Pressione qualquer tecla ou toque para voltar</p>
+  </div>
+</div>
 
 <!-- Sprite do nosso personagem, embutido no arquivo -->
 <script>const SPRITE_JOGADOR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAA4tJREFUeJzt3cFN40AYBWBY7YUeqIA9UgHHTT2UQT10wXFTAT1wZA8reQcUJ7afk5lxvu8UkHCM8vS/eGI7NzcAAAAAAAAAADTktvYOXKnP4G+bes1+1N4B+iZARJoahxt0sKoeHh4Wb3C/35c/Vn/9TCAiAkSk+gjciNWraooW6swEIiJARFTYckNtnbuqpqhVZyYQEQEiIkBEBIiIABH5WXsHOtPUkVcLTCAiAkREhXXMZ2F0T4CICBARASIiQEQEiIgAEREgIhYSO9PC4mHJBCIiQEQEiIgAEREgItXfxXesytmJE4/CptzAapXX3gQiIkBELCR2YG5tvb6+ntzmbrcra25xnZlARASIiApbbhj7+/3+YH08Pz/P2uDLy8vweLfbHXyu1phARASISLOjsTMnj4B+Pz3N2uDt3d2XH9fen7Uq0gQiIkBEVNhyQ018fnwMv/z1+LjKxv+8vQ2Pv9VZ6eSiYrlvX/4wq8iBCUREgIiosHkudgrH+/v7wd/f398Pj799RjYY27cjtajCqEOAiKiw/06exTeltsZqZa65FVk+74L9VGHUIUBErv10jtWPqs5dPbW2OcYEIiJARK7lKKzKV1LWMmWB0VEYTRAgIluusKv9YpSJi5kubaY+ASJyiYXEi90pYkvK0znKUzhaYwIRESAia1bYwapacKeI0uLroa7tyKt0jgXDMSYQEQEisqTCFldVqbzU98i1S1OO4AbXXFu1mEBEBIjI1Hfls+6/N0VZYWtdDsxx5zgiM4GICBCRqUdhw7g7sug3y9iRF30xgYgIEJElC4mrvHsvFwlbWwC85HVVc7W2byYQEQEiUvPS5oN3eq81lte6q8a1MYGICBCRVu7OcbDOSue4cwU5E4iIABFppcJKBxcq51ZbUlUtLND1wgQiIkBEWqywMbOqba6t1pbrwmiaABHpqcLGlGN5k9eRtXYKR8kEIiJARLZQYat8SQrLmEBEBIhIrxVW/QxG/jGBiAgQkV4r7Kq0XNMmEBEBIqLCGtLyZ15jTCAiAkSkpwqzeDjRuc9CLJlARASISE8Vtnlzq/nItW8X+/41E4iIABFRYQ3p8c4hJhARASLSeoV1sXjYY/WsxQQiIkBEWq+w1bVWN1OqubV9LplARASIyMU+M1nBKjeSmvg/L36ucx8ttvD5V8kEIiJARHqqsHPrYtGydMkzD8eYQEQEiMhf+WzPbY+mPc0AAAAASUVORK5CYII=";
@@ -407,16 +434,55 @@ $("#abrir").onclick = () => {
 document.addEventListener("click", e => { if (!e.target.closest("#navegacao")) fecharOpcoes(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") fecharOpcoes(); });
 
+// ===== JANELA DE EXPLICAÇÃO =====
+const ESPERA = 600;   // ms antes de aceitar a tecla, para a janela não sumir sem querer
+let abertaEm = 0;
+
+function reagirAoErro(){
+  trocarImagem("jogador", "vermelha", DURACAO_REACAO);
+  tremer($("#img-jogador"), "tremer");
+  tremer($("#vida"), "dano");
+}
+function explicarErro(n){
+  pausar();
+  if (fim) return;   // o tempo acabou neste instante
+  const r = REGRAS[n];
+  $("#erro-estado").innerHTML = NOME[estado];
+  $("#erro-le").textContent = fita[pos];
+  $("#erro-regra").innerHTML = document.querySelectorAll(".regra")[n].innerHTML;
+  $("#erro-regra-estado").innerHTML = NOME[r.estado];
+  $("#erro-regra-le").textContent = r.le;
+  $("#erro-custo").textContent = `Você perdeu ${PENALIDADE} s de vida.`;
+  trocarImagem("jogador", "normal");
+  document.body.classList.add("pausado");
+  $("main").inert = true;
+  $("#explicacao").hidden = false;
+  $("#janela").focus();
+  abertaEm = Date.now();
+}
+function fecharExplicacao(){
+  if ($("#explicacao").hidden || Date.now() - abertaEm < ESPERA) return;
+  $("#explicacao").hidden = true;
+  $("main").inert = false;
+  document.body.classList.remove("pausado");
+  reagirAoErro();
+  contar();          // o tempo volta a correr
+}
+document.addEventListener("keydown", e => {
+  if ($("#explicacao").hidden) return;
+  e.preventDefault();
+  if (!e.repeat) fecharExplicacao();
+});
+$("#explicacao").addEventListener("click", fecharExplicacao);
+
 function jogar(n){
-  if (fim) return;
+  if (fim || !$("#explicacao").hidden) return;
   const r = REGRAS[n];
   if (r.estado !== estado || r.le !== fita[pos]) {
     resta -= PENALIDADE;
-    trocarImagem("jogador", "vermelha", DURACAO_REACAO);
-    tremer($("#img-jogador"), "tremer");
-    tremer($("#vida"), "dano");
     desenharVida();
-    if (resta <= 0) encerrar(false);
+    if (resta <= 0) { reagirAoErro(); encerrar(false); }
+    else explicarErro(n);
     return;
   }
   fita[pos] = r.escreve; estado = r.novo; pos++;   // D = direita
