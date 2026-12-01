@@ -286,8 +286,9 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 #batalha.muitas #regras{gap:5px}
 #batalha.muitas button.regra{padding:6px 2px}
 @media (max-width:899px) and (max-height:700px){
-  #batalha.muitas #arena{--sprite:84px;margin-top:22px}
-  #batalha.muitas .nossa .palco .personagem{width:104px;height:104px}
+  /* os personagens só encolhem o quanto a altura da tela exigir */
+  #batalha.muitas #arena{--sprite:clamp(84px,calc(100vh - 575px),30vw);--sprite:clamp(84px,calc(100dvh - 575px),30vw);margin-top:22px}
+  #batalha.muitas .nossa .palco .personagem{--turing:clamp(104px,calc(100vh - 505px),min(46vw,200px));--turing:clamp(104px,calc(100dvh - 505px),min(46vw,200px));width:var(--turing);height:var(--turing)}
   #batalha.muitas #aviso{margin:4px 0}
   #batalha.muitas button.regra{padding:2px}
 }
@@ -295,8 +296,8 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 @media (max-width:899px) and (max-height:720px){
   #batalha.longa #final button{margin:0 0 5px;padding:7px 4px}
   #batalha.longa #aviso{margin:4px 0}
-  #batalha.longa:has(#final:not([hidden])) #arena{--sprite:90px;margin-top:22px}
-  #batalha.longa:has(#final:not([hidden])) .nossa .palco .personagem{width:112px;height:112px}
+  #batalha.longa:has(#final:not([hidden])) #arena{--sprite:clamp(90px,calc(100dvh - 550px),30vw);margin-top:22px}
+  #batalha.longa:has(#final:not([hidden])) .nossa .palco .personagem{--turing:clamp(112px,calc(100dvh - 475px),min(46vw,200px));width:var(--turing);height:var(--turing)}
 }
 @media (min-width:900px){
   #batalha.muitas #regras{grid-template-columns:repeat(5,1fr);gap:8px}
