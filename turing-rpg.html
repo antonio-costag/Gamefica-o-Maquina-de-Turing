@@ -147,9 +147,9 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 @keyframes sombra-flutuar{50%{transform:scale(.72)}}
 
 /* ===== JANELA DE EXPLICAÇÃO ===== */
-#explicacao{position:fixed;inset:0;z-index:20;display:flex;padding:16px;overflow:auto;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
-#explicacao[hidden]{display:none}
-#janela{margin:auto;width:100%;max-width:440px;padding:20px 22px 14px;text-align:left;outline:0;border:3px solid transparent;border-image:var(--caixa) 5 fill / 15px;filter:drop-shadow(6px 6px 0 #111)}
+#explicacao,#guia{position:fixed;inset:0;z-index:20;display:flex;padding:16px;overflow:auto;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+#explicacao[hidden],#guia[hidden]{display:none}
+#janela,#guia-janela{margin:auto;width:100%;max-width:440px;padding:20px 22px 14px;text-align:left;outline:0;border:3px solid transparent;border-image:var(--caixa) 5 fill / 15px;filter:drop-shadow(6px 6px 0 #111)}
 #janela h2{font:400 28px var(--fonte);color:#d9213d;text-align:center;margin:0 0 12px}
 #texto-erro{font:16px/1.45 system-ui,sans-serif}
 #texto-erro p{margin:8px 0}
@@ -306,6 +306,21 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
 /* parte 2 tem os dois botões: voltar e avançar */
 #etapa-2 .passos{display:flex;gap:12px;justify-content:space-between}
 @media (max-width:899px){#etapa-2 .passos button{flex:1;padding-left:4px;padding-right:4px}}
+/* ===== GUIA DO TUTORIAL ===== */
+#guia-janela h2{font:400 28px var(--fonte);color:#111;text-align:center;margin:0 0 12px}
+#guia-passo{margin:0 0 2px;text-align:center;font:14px var(--fonte);color:#111}
+#guia-texto{font:16px/1.45 system-ui,sans-serif;text-align:center}
+#guia-texto p{margin:10px 0}
+#guia-texto b{color:#111;font-weight:700}
+#guia-texto .formula{font:clamp(12px,3.6vw,19px) ui-serif,Georgia,serif;white-space:nowrap}
+.g-fita{display:flex;flex-direction:column;align-items:flex-start;width:max-content;margin:4px auto 14px}
+.g-cabeca{width:24px;border:2px solid #111;font:14px/22px var(--fonte);text-align:center;margin-bottom:12px;position:relative}
+.g-cabeca::after{content:"▼";position:absolute;top:100%;left:0;right:0;font-size:9px;line-height:12px}
+.g-cabeca sub{line-height:0}
+.guia-rodape{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+#guia-pular{width:auto;margin:0;padding:2px 0;border:0;border-image:none;background:none;filter:none;box-shadow:none;font:13px system-ui,sans-serif;text-decoration:underline;color:#111;cursor:pointer}
+#guia-pular:hover{background:none}
+#guia-dica{margin:0;text-align:right;font:13px system-ui,sans-serif;color:#111}
 </style>
 </head>
 <body>
@@ -598,6 +613,19 @@ button:hover:enabled{background:none;border-image-source:var(--botao-hover)}
       <p id="erro-ajuda">Precisa de mais informações? Ao voltar, use o botão <span class="icone-barras" role="img" aria-label="de três barras"></span> no canto superior esquerdo e abra as <b>Instruções</b>.</p>
     </div>
     <p id="voltar-dica">Pressione qualquer tecla ou toque para voltar</p>
+  </div>
+</div>
+
+<!-- ===== GUIA DO TUTORIAL (janelas que aparecem ao abrir o Tutorial) ===== -->
+<div id="guia" hidden>
+  <div id="guia-janela" role="dialog" aria-modal="true" aria-labelledby="guia-titulo" aria-describedby="guia-texto" tabindex="-1">
+    <p id="guia-passo"></p>
+    <h2 id="guia-titulo"></h2>
+    <div id="guia-texto"></div>
+    <div class="guia-rodape">
+      <button id="guia-pular">Pular</button>
+      <p id="guia-dica"></p>
+    </div>
   </div>
 </div>
 
@@ -1099,6 +1127,64 @@ function fecharExplicacao(){
   reagirAoErro();
   contar();          // o tempo volta a correr
 }
+// ===== GUIA DO TUTORIAL =====
+// cada item é uma janela; edite os textos aqui
+const GUIA = [
+  { titulo: "Seu objetivo",
+    texto: () => `<p>A <b>fita</b> é a vida do inimigo.</p>
+      <p>Para vencer, leve a máquina até o estado <b>q<sub>aceita</sub></b>, imprimindo <b>mais um 1</b> no final da fita.</p>` },
+  { titulo: "Olhe a fita",
+    texto: () => `<div class="g-fita" aria-hidden="true"><span class="g-cabeca">q<sub>0</sub></span><span class="t-fita"><i class="lendo">1</i><i>1</i><i>1</i><i>1</i><i>□</i></span></div>
+      <p>O quadro acima da fita mostra o <b>estado</b> atual.</p>
+      <p>A célula embaixo dele é o <b>símbolo</b> que está sendo lido.</p>` },
+  { titulo: "Escolha a regra",
+    texto: () => `<p class="formula">δ(estado, lê) = (novo estado, escreve, move)</p>
+      <p>Toque na regra cujo <b>lado esquerdo</b> combina com o estado e o símbolo atuais.</p>
+      <p>O lado direito diz o que acontece. <b>D</b> = andar para a direita.</p>` },
+  { titulo: "Contra o tempo",
+    texto: () => `<p>Sua vida é o <b>tempo</b>: ${FASES.tutorial.tempo} s. Se zerar, é game over.</p>
+      <p><b>Acertou:</b> o inimigo sofre dano.<br><b>Errou:</b> você perde ${PENALIDADE} s e vê a explicação.</p>
+      <p>Dúvidas? Use o botão <span class="icone-barras" role="img" aria-label="de três barras"></span> e abra as <b>Instruções</b>.</p>` }
+];
+const ESPERA_GUIA = 350;   // evita pular duas janelas com um toque só
+let passoGuia = 0, guiaDesde = 0;
+
+function mostrarPasso(n){
+  passoGuia = n; guiaDesde = Date.now();
+  $("#guia-passo").textContent = `${n + 1} de ${GUIA.length}`;
+  $("#guia-titulo").textContent = GUIA[n].titulo;
+  $("#guia-texto").innerHTML = GUIA[n].texto();
+  $("#guia-dica").textContent = n === GUIA.length - 1
+    ? "Toque ou pressione uma tecla para começar" : "Toque ou pressione uma tecla para continuar";
+  $("#guia-janela").focus();
+}
+function abrirGuia(){
+  pausar();                       // o tempo só corre depois do guia
+  document.body.classList.add("pausado");
+  $("main").inert = true;
+  $("#guia").hidden = false;
+  mostrarPasso(0);
+}
+function fecharGuia(){
+  if ($("#guia").hidden) return;
+  $("#guia").hidden = true;
+  $("main").inert = false;
+  document.body.classList.remove("pausado");
+  contar();
+}
+function avancarGuia(){
+  if ($("#guia").hidden || Date.now() - guiaDesde < ESPERA_GUIA) return;
+  if (passoGuia < GUIA.length - 1) mostrarPasso(passoGuia + 1);
+  else fecharGuia();
+}
+document.addEventListener("keydown", e => {
+  if ($("#guia").hidden) return;
+  e.preventDefault();
+  if (!e.repeat) avancarGuia();
+});
+$("#guia").addEventListener("click", avancarGuia);
+$("#guia-pular").addEventListener("click", e => { e.stopPropagation(); fecharGuia(); });
+
 document.addEventListener("keydown", e => {
   if ($("#explicacao").hidden) return;
   e.preventDefault();
@@ -1129,7 +1215,7 @@ function jogar(n){
   desenhar();
   if (estado === "aceita") encerrar(true);
 }
-$("#jogar").onclick = e => selecionar(e.currentTarget, () => novaPartida("tutorial"));
+$("#jogar").onclick = e => selecionar(e.currentTarget, () => { novaPartida("tutorial"); abrirGuia(); });
 $("#jogar-real").onclick = e => selecionar(e.currentTarget, () => novaPartida("jogo"));
 $("#ver-instrucoes").onclick = e => selecionar(e.currentTarget, abrirInstrucoes);
 $("#reiniciar").onclick = () => { if (fase.volta) fase = FASES[fase.volta]; iniciar(); };
