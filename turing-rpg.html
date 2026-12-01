@@ -1073,7 +1073,7 @@ function opcoesDaTela(){
   if (telaAtual === "batalha")
     return [["Instruções", abrirInstrucoes], ["Menu", irParaMenu]];
   return [["Menu", irParaMenu],
-    partidaEmAndamento() ? ["Voltar pra partida", voltarParaPartida] : ["Jogar", () => novaPartida("jogo")]];
+    partidaEmAndamento() ? ["Voltar para a partida", voltarParaPartida] : ["Jogar", () => novaPartida("jogo")]];
 }
 function fecharOpcoes(){
   $("#opcoes").hidden = true;
